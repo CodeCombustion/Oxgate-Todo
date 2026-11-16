@@ -36,3 +36,23 @@ npm run dev
 `dateAdded` and `sortOrder` are set by the server on create (new todos go to the bottom).
 `dateCompleted` is set when `isCompleted` becomes true and cleared when it becomes false.
 `priority` is `low`, `medium` or `high` (default `medium`).
+
+## Test
+
+Backend tests (pytest, each test uses a temporary SQLite file):
+
+```sh
+cd backend
+python -m venv .venv
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+```
+
+Frontend build check:
+
+```sh
+cd frontend
+npm ci
+npm run build
+```
