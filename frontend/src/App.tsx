@@ -62,14 +62,14 @@ export default function App() {
           <p className="text-slate-500">Nothing to do yet.</p>
         ) : (
           <>
-            <p className="mb-2 text-sm text-slate-500">
-              {remaining} of {todos.length} remaining
-            </p>
             <ul className="space-y-2">
               {todos.map((todo) => (
                 <TodoItem key={todo.id} todo={todo} onUpdate={update} onDelete={remove} />
               ))}
             </ul>
+            <p className="mt-3 text-sm text-slate-500">
+              {remaining} {remaining === 1 ? 'item' : 'items'} left
+            </p>
           </>
         )}
       </section>
